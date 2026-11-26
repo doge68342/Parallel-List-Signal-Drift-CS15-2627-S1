@@ -5,3 +5,64 @@ expected = [
 received = [
     41, 67, 89, 6, 40, 40, 55, 4, 80, 26, 24, 21, 60, 59, 85, 98, 49, 53, 22, 28, 86, 47, 12, 21, 17, 39, 48, 33, 19, 50, 11, 86, 84, 62, 14, 41, 1, 71, 10, 83, 34, 82, 58, 8, 8, 46, 31, 4, 83, 58, 87, 100, 53, 21, 56, 53, 73, 22, 70, 14, 50, 101, 63, 20, 59, 3, 61, 5, 18, 58, 85, 68, 89, 55, 65, 50, 14, 104, 2, 1, 47, 27, 6, 88, 6, 43, 77, 13, 43, 66, 11, 93, 94, 53, 68, 6, 53, 36, 101, 81, 40, 12, 3, 63, 16, 14, 66, 103, 76, 50, 83, 35, 24, 9, 43, 11, 70, 21, 64, 13, 26, 72, 57, 10, 50, 84, 21, 27, 53, 7, 4, 58, 61, 19, 82, 3, 90, 10, 13, 67, 73, 27, 83, 80, 80, 32, 88, 61, 109, 30, 54, 70, 103, 92, 18, 80, 18, 96, 91, 76, 79, 67, 14, 76, 5, 83, 45, 35, 93, 18, 82, 78, 6, 61, 56, 15, 26, 88, 13, 81, 92, 59, 22, 54, 35, 76, 20, 56, 24, 15, 34, 77, 38, 34, 83, 86, 70, 48, 30, 29
 ]
+
+drift = []
+positive_drifts = 0
+negative_drifts = 0
+
+def get_user_input(prompt, data_type):
+    if data_type == "string":
+        return input(prompt)
+    elif data_type == "int":
+        try:
+            output = int(input(prompt))
+            if 0 <= output:
+                return output
+            else:
+                print(f"Please input an integer greater than or equal too 0")
+                return get_user_input(prompt, data_type)
+        except ValueError:
+            print("Please input integer and try again")
+            return (get_user_input(prompt, data_type))
+    elif data_type == "float":
+        try:
+            output = float(input(prompt))
+            return output
+        except ValueError:
+            print("Please input float and try again")
+            return (get_user_input(prompt, data_type))
+
+while True:
+    excellent_threshold = get_user_input("Excellent Signal Threshold: ", "int")
+    acceptable_threshold = get_user_input("Acceptable Signal Threshold: ", "int")
+    if excellent_threshold < acceptable_threshold:
+        break
+    print("Excellent threshold must be smaller that acceptabl threshold")
+
+excellent_signals = 0
+acceptable_signals = 0
+poor_signals = 0
+
+for i in range(len(expected)):
+    signed_drift = expected[i] - received[i]
+    drift.append(abs(signed_drift))
+    if signed_drift > 0:
+        positive_drifts += 1
+    elif signed_drift < 0:
+        negative_drifts += 1
+
+    if abs(signed_drift) <= excellent_threshold:
+        excellent_signals += 1
+    elif abs(signed_drift) <= acceptable_threshold:
+        acceptable_signals += 1
+    else:
+        poor_signals += 1
+
+    print(f"Expected: {expected[i]} | Recieved: {received[i]} | Drift: {drift[i]}")
+
+total_drift = 0
+for item in drift:
+    total_drift += item
+print(f"Total Drift: {total_drift} | Average Drift {total_drift / len(drift)}")
+print(f"Positive Drifts: {positive_drifts} | Negative Drifts {negative_drifts}")
+print(f"Excellent Drifts: {excellent_signals} ({round(excellent_signals / len(drift) * 100, 2)}%) | Acceptable Drifts {acceptable_signals} ({round(acceptable_signals / len(drift) * 100, 2)}%)| Poor Drifts {poor_signals} ({round(poor_signals / len(drift) * 100, 2)}%)")

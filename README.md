@@ -34,12 +34,12 @@ The `expected` and `received` lists will already be provided inside `main.py`.
 
 ## Basic Requirements
 
-* [ ] Traverse the `expected` and `received` lists together so values at matching indices are processed as a pair.
-* [ ] Calculate the **absolute difference** between each expected value and its corresponding received value.
-* [ ] Store every calculated difference in a new list named `drift`.
-* [ ] Display every reading in a clearly formatted way that shows the **expected value**, **received value**, and **absolute drift** for that position.
-* [ ] Calculate and display the **total drift** by adding together every value in the `drift` list.
-* [ ] Calculate and display the **average drift** of all readings.
+* [x] Traverse the `expected` and `received` lists together so values at matching indices are processed as a pair.
+* [x] Calculate the **absolute difference** between each expected value and its corresponding received value.
+* [x] Store every calculated difference in a new list named `drift`.
+* [x] Display every reading in a clearly formatted way that shows the **expected value**, **received value**, and **absolute drift** for that position.
+* [x] Calculate and display the **total drift** by adding together every value in the `drift` list.
+* [x] Calculate and display the **average drift** of all readings.
 
 Your displayed data could use a format similar to:
 
@@ -114,11 +114,11 @@ You can begin by copying your completed Basic program into this file.
 
 ## Advanced Requirements
 
-* [ ] Compare the original `expected` and `received` values and count how many readings have **positive drift** and how many have **negative drift**. Display both counts.
-* [ ] Use `input()` to ask the user for an **Excellent Signal Threshold** and an **Acceptable Signal Threshold**.
-* [ ] Validate the thresholds so that the Excellent threshold cannot be greater than the Acceptable threshold. Invalid values must be rejected and entered again.
-* [ ] Use the thresholds and the absolute values in the `drift` list to count how many readings are **Excellent**, **Acceptable**, and **Poor**, then clearly display all three counts.
-* [ ] Validate numeric input and handle incorrect input without crashing the program.
+* [x] Compare the original `expected` and `received` values and count how many readings have **positive drift** and how many have **negative drift**. Display both counts.
+* [x] Use `input()` to ask the user for an **Excellent Signal Threshold** and an **Acceptable Signal Threshold**.
+* [x] Validate the thresholds so that the Excellent threshold cannot be greater than the Acceptable threshold. Invalid values must be rejected and entered again.
+* [x] Use the thresholds and the absolute values in the `drift` list to count how many readings are **Excellent**, **Acceptable**, and **Poor**, then clearly display all three counts.
+* [x] Validate numeric input and handle incorrect input without crashing the program.
 
 ## Advanced Assessment — 4 Marks
 
