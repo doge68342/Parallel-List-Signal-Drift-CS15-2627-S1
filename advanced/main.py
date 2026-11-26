@@ -37,14 +37,14 @@ while True:
     acceptable_threshold = get_user_input("Acceptable Signal Threshold: ", "int")
     if excellent_threshold < acceptable_threshold:
         break
-    print("Excellent threshold must be smaller that acceptabl threshold")
+    print("Excellent threshold must be smaller than acceptable threshold")
 
 excellent_signals = 0
 acceptable_signals = 0
 poor_signals = 0
 
 for i in range(len(expected)):
-    signed_drift = expected[i] - received[i]
+    signed_drift = received[i] - expected[i]
     drift.append(abs(signed_drift))
     if signed_drift > 0:
         positive_drifts += 1

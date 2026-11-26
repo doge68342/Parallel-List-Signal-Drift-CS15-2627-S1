@@ -10,7 +10,7 @@ drift = []
 
 for i in range(len(expected)):
     drift.append(abs(expected[i] - received[i]))
-    print(f"Expected: {expected[i]} | Recieved: {received[i]} | Drift: {drift[i]}")
+    print(f"Expected: {expected[i]} | Received: {received[i]} | Drift: {drift[i]}")
 
 total_drift = 0
 for item in drift:
